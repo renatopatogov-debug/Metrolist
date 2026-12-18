@@ -4537,7 +4537,10 @@ private fun buildDirectDataSourceFactory(
     return DefaultDataSource.Factory(
         context,
         StatusReportingHttpDataSourceFactory(
-            DefaultHttpDataSource.Factory().setDefaultRequestProperties(resource.headers),
+            DefaultHttpDataSource
+                .Factory()
+                .setDefaultRequestProperties(resource.headers)
+                .setAllowCrossProtocolRedirects(resource.profileId == STREAM_MUSIC_PROFILE_ID),
             onResponseStatus,
         ),
     )

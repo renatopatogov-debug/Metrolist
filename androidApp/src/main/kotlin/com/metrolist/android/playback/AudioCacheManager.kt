@@ -178,6 +178,7 @@ internal fun cacheableAudioResource(
 ): PlaybackResource? =
     resource?.takeIf {
         (it.isDirectFile || it.isSabr) && !it.isMuxedProgressive && it.profileId != CACHED_AUDIO_PROFILE_ID &&
+            it.profileId != STREAM_MUSIC_PROFILE_ID &&
             !it.isPublisherPodcast && !it.url.startsWith("file:") &&
             (DirectPlaybackCache.hasComplete(it) || it.expiresAt?.let { expiry -> expiry > now + 60.seconds } != false)
     }

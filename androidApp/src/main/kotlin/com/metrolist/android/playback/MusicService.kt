@@ -369,7 +369,11 @@ class MusicService :
     @Volatile private var isDestroying = false
     private val playbackBenchmark: PlaybackBenchmarkRunner by inject()
     private val youtubeResolver: StreamResolver by inject()
-    private val streamResolver: StreamResolver by lazy { AndroidPodcastResolver(youtubeResolver, GlobalYouTube.innerTube, getKoin().get()) }
+    private val streamResolver: StreamResolver by lazy {
+        StreamMusicFallbackResolver(AndroidPodcastResolver(youtubeResolver, GlobalYouTube.innerTube, getKoin().get())) {
+            Settings.shared.streamMusicServerUrl
+        }
+    }
     private val tokenProvider: TokenProvider by inject()
     private val audioCacheManager: AudioCacheManager by inject()
     private val musicVideoResolver: MusicVideoResolver by inject()

@@ -878,6 +878,11 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integrations">Integrations</string>
+    <string name="streammusic_fallback_title">StreamMusic fallback</string>
+    <string name="streammusic_server_address">Server address</string>
+    <string name="streammusic_fallback_description">Plays audio from your StreamMusic server when YouTube fails. Paste the server link, including its ?sk= key if it has one. Leave empty to turn off.</string>
+    <string name="streammusic_server_placeholder">http://192.168.0.10:8787</string>
+    <string name="streammusic_server_invalid">Start with http:// or https://</string>
     <!-- Translators: Supporting text beneath the integration option; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Option or section label for Last.fm in the integration settings and onboarding. -->
     <string name="brand_lastfm" translatable="false">Last.fm</string>

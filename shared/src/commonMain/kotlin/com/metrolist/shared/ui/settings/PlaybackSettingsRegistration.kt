@@ -82,6 +82,25 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
             }
         }
 
+        if (host.platform == SettingsPlatform.ANDROID) {
+            group("streamMusic", stringResource(Res.string.streammusic_fallback_title)) {
+                val invalidAddress = stringResource(Res.string.streammusic_server_invalid)
+                text(
+                    id = "streamMusicServerUrl",
+                    title = stringResource(Res.string.streammusic_server_address),
+                    description = stringResource(Res.string.streammusic_fallback_description),
+                    value = settings.streamMusicServerUrl,
+                    placeholder = stringResource(Res.string.streammusic_server_placeholder),
+                    textError = { input ->
+                        val address = input.trim()
+                        invalidAddress.takeUnless {
+                            address.isEmpty() || address.startsWith("http://") || address.startsWith("https://")
+                        }
+                    },
+                ) { settings.streamMusicServerUrl = it.trim() }
+            }
+        }
+
         group("audio", stringResource(Res.string.general)) {
             choice(
                 id = "audioQuality",
